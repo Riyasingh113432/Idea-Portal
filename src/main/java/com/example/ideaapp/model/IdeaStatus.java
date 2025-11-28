@@ -1,0 +1,14 @@
+package com.example.ideaapp.model;
+
+public enum IdeaStatus {
+    DRAFT,
+    SUBMITTED_TO_MANAGER,
+    REJECTED_BY_MANAGER,
+    APPROVED_BY_MANAGER,
+    UNDER_REVIEW_BY_INNOVATION,
+    NEEDS_REWORK,
+    APPROVED_FOR_IMPLEMENTATION,
+    IN_PROGRESS,
+    IMPLEMENTED,
+    ARCHIVED
+}

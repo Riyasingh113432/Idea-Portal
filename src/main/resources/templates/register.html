@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <title>Register - ICICI Bank Idea Management</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}"/>
+    <style>
+        :root {
+            --primary-color: #FF6600;
+            --primary-light: #FFE5CC;
+            --primary-dark: #CC5200;
+        }
+        .auth-brand img { height: 40px; margin-right: 10px; }
+        .btn-primary { background-color: var(--primary-color); }
+        .btn-primary:hover { background-color: var(--primary-dark); }
+        .form-grid { display: grid; gap: 15px; }
+        .form-grid-2 { grid-template-columns: 1fr 1fr; }
+    </style>
+</head>
+<body>
+<div class="auth-wrapper">
+    <div class="card auth-card">
+        <div class="auth-brand">
+            <img src="https://www.icicibank.com/content/dam/icicibank/india/assets/images/header/logo.png" alt="ICICI Bank" onerror="this.style.display='none'"/>
+            <div>
+                <div class="auth-title">ICICI Bank Idea Management</div>
+                <div class="auth-subtitle">Join our innovation platform</div>
+            </div>
+        </div>
+
+        <form th:action="@{/register}" th:object="${user}" method="post">
+            <div class="form-grid form-grid-2">
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" th:field="*{name}" required/>
+                    <span th:if="${#fields.hasErrors('name')}" th:errors="*{name}" class="error"></span>
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" th:field="*{email}" required/>
+                    <span th:if="${#fields.hasErrors('email')}" th:errors="*{email}" class="error"></span>
+                </div>
+            </div>
+            
+            <div class="form-grid form-grid-2">
+                <div class="form-group">
+                    <label>Department</label>
+                    <select th:field="*{department}" required>
+                        <option value="">Select Department</option>
+                        <option th:each="dept : ${departments}" th:value="${dept}" th:text="${dept}"></option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Role</label>
+                    <select th:field="*{role}" required>
+                        <option value="">Select Role</option>
+                        <option th:each="role : ${roles}" th:value="${role}" th:text="${role.name()}"></option>
+                    </select>
+                </div>
+            </div>
+            
+
+            
+            <div class="form-grid form-grid-2">
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" th:field="*{password}" required/>
+                    <span th:if="${#fields.hasErrors('password')}" th:errors="*{password}" class="error"></span>
+                </div>
+                <div class="form-group">
+                    <label>Confirm Password</label>
+                    <input type="password" th:field="*{confirmPassword}" required/>
+                    <span th:if="${#fields.hasErrors('confirmPassword')}" th:errors="*{confirmPassword}" class="error"></span>
+                </div>
+            </div>
+            
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-top:16px;">
+                <button type="submit" class="btn-primary">Create Account</button>
+                <a th:href="@{/login}" class="btn-link">Already have an account? Login</a>
+            </div>
+        </form>
+    </div>
+</div>
+</body>
+</html>

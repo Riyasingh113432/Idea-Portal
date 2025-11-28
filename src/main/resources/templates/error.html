@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <title>Error</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; }
+        .error-container { background: #fee; border: 1px solid #fcc; padding: 20px; border-radius: 5px; }
+        .error-title { color: #c33; font-size: 24px; margin-bottom: 10px; }
+        .error-details { background: #f9f9f9; padding: 15px; border-radius: 3px; margin-top: 15px; }
+        pre { white-space: pre-wrap; word-wrap: break-word; }
+    </style>
+</head>
+<body>
+    <div class="error-container">
+        <div class="error-title">Application Error</div>
+        <p><strong>Status:</strong> <span th:text="${status}">500</span></p>
+        <p><strong>Message:</strong> <span th:text="${message}">Internal Server Error</span></p>
+        
+        <div class="error-details">
+            <strong>Error Details:</strong>
+            <pre th:text="${error}">Error details not available</pre>
+        </div>
+        
+        <p style="margin-top: 20px;">
+            <a href="/">← Back to Home</a>
+        </p>
+    </div>
+</body>
+</html>
