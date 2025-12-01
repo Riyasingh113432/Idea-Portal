@@ -21,7 +21,7 @@ import java.util.List;
 
 @Controller
 @RequestMapping("/ideas")
-public class IdeaController {
+public class IdeaController extends BaseController {
 
     @Autowired
     private IdeaService ideaService;
@@ -170,23 +170,11 @@ public class IdeaController {
     @GetMapping("/my")
     public String myIdeas(Authentication auth, Model model) {
         User user = userService.findByEmail(auth.getName()).orElse(null);
-        if (user != null) {
-            model.addAttribute("userName", user.getName());
-            String initials = user.getName() != null && !user.getName().isEmpty()
-                    ? user.getName().substring(0, 1).toUpperCase() : "U";
-            model.addAttribute("userInitials", initials);
-            model.addAttribute("userRoleDisplay", user.getRole().name());
-        } else {
-            model.addAttribute("userName", "User");
-            model.addAttribute("userInitials", "U");
-            model.addAttribute("userRoleDisplay", "N/A");
-        }
-
         model.addAttribute("ideas", ideaService.getIdeasForSubmitter(user));
         model.addAttribute("user", user);
         model.addAttribute("pageTitle", "My Ideas - ICICI Bank");
         model.addAttribute("headerTitle", "My Ideas");
         model.addAttribute("headerSubtitle", "Track your submitted ideas");
-        return "idea_list";
+        return "idea_list_themed";
     }
 }

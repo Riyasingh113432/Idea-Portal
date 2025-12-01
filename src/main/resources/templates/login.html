@@ -3,50 +3,309 @@
 <head>
     <meta charset="UTF-8"/>
     <title>Login - ICICI Bank Idea Management</title>
+
+    <!-- Your global stylesheet, if any -->
     <link rel="stylesheet" th:href="@{/css/styles.css}"/>
-    <style>
+
+    <!-- Inline styles so we can use Thymeleaf for the background path -->
+    <style th:inline="text">
         :root {
             --primary-color: #FF6600;
-            --primary-light: #FFE5CC;
             --primary-dark: #CC5200;
+            --text-dark: #333333;
+            --text-muted: #777777;
+            --error: #e74c3c;
         }
-        .auth-brand img { height: 40px; margin-right: 10px; }
-        .btn-primary { background-color: var(--primary-color); }
-        .btn-primary:hover { background-color: var(--primary-dark); }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html, body {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            font-family: "Helvetica Neue", Arial, sans-serif;
+        }
+
+        /* Full-page background with ICICI building */
+        body {
+            background-image: url('[[${#httpServletRequest.contextPath}]]/images/bg.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+        }
+
+        /* Centered login panel */
+        .login-page {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: rgba(255, 255, 255, 0.04); /* tiny overlay */
+        }
+
+        .login-panel {
+            width: auto;
+            min-width: 420px;
+            max-width: 520px;
+            background-color: #ffffff;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
+            padding: 48px 64px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            border-radius: 8px;
+        }
+
+        /* Heading (lock + orange text) */
+        .login-heading {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 32px;
+        }
+
+        .login-heading-lock {
+            font-size: 26px;
+        }
+
+        .login-heading-text {
+            font-size: 24px;
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+
+        /* Form layout */
+        form {
+            margin-top: 4px;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        label {
+            display: block;
+            font-size: 13px;
+            margin-bottom: 4px;
+            color: #555555;
+        }
+
+        .input-field {
+            width: 100%;
+            padding: 10px 12px;
+            border-radius: 4px;
+            border: 1px solid #f2b28a;
+            font-size: 14px;
+            outline: none;
+        }
+
+        .input-field:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 1px var(--primary-light, #ffe0c2);
+        }
+
+        /* ID hint under username */
+        .field-hint {
+            margin-top: 4px;
+            font-size: 12px;
+            color: var(--error);
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .field-hint-icon {
+            font-size: 12px;
+        }
+
+        /* Password with eye icon */
+        .password-wrapper {
+            display: flex;
+            align-items: center;
+            border: 1px solid #f2b28a;
+            border-radius: 4px;
+            padding-right: 10px;
+        }
+
+        .password-wrapper:focus-within {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 1px var(--primary-light, #ffe0c2);
+        }
+
+        .password-wrapper .input-field {
+            border: none;
+            box-shadow: none;
+            padding-right: 0;
+        }
+
+        .toggle-password {
+            border: none;
+            background: none;
+            cursor: pointer;
+            font-size: 16px;
+            color: #666666;
+        }
+
+        .toggle-password:hover {
+            color: var(--text-dark);
+        }
+
+        /* Footer buttons */
+        .form-footer {
+            margin-top: 26px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .btn-login {
+            flex: 1;
+            padding: 12px 0;
+            border-radius: 28px;
+            border: none;
+            cursor: pointer;
+            background-color: #e0e0e0;
+            color: #333333;
+            font-size: 15px;
+            font-weight: 500;
+        }
+
+        .btn-login:hover {
+            background-color: #d5d5d5;
+        }
+
+        .btn-link {
+            font-size: 13px;
+            color: var(--primary-color);
+            text-decoration: none;
+            white-space: nowrap;
+        }
+
+        .btn-link:hover {
+            text-decoration: underline;
+        }
+
+        /* Alert + footer text */
+        .alert {
+            font-size: 13px;
+            padding: 8px 10px;
+            border-radius: 4px;
+            margin-top: 14px;
+        }
+
+        .alert-success {
+            background-color: #e8f7e9;
+            border: 1px solid #b4e2b6;
+            color: #256029;
+        }
+
+        .login-note {
+            margin-top: 28px;
+            font-size: 12px;
+            color: var(--text-muted);
+            text-align: center;
+        }
+
+        /* Smaller screens – hide big image, center form */
+        @media (max-width: 900px) {
+            .login-page {
+                justify-content: center;
+            }
+            .login-panel {
+                width: 100%;
+                min-width: auto;
+                max-width: 480px;
+                padding: 32px 24px;
+                box-shadow: none;
+                background-color: rgba(255,255,255,0.95);
+            }
+        }
     </style>
 </head>
+
 <body>
-<div class="auth-wrapper">
-    <div class="card auth-card">
-        <div class="auth-brand">
-            <img src="https://www.icicibank.com/content/dam/icicibank/india/assets/images/header/logo.png" alt="ICICI Bank" onerror="this.style.display='none'"/>
-            <div>
-                <div class="auth-title">ICICI Bank Idea Management</div>
-                <div class="auth-subtitle">Sign in to continue to your innovation workspace.</div>
-            </div>
+<div class="login-page">
+    <div class="login-panel">
+
+        <!-- Heading -->
+        <div class="login-heading">
+            <span class="login-heading-lock">🔒</span>
+            <span class="login-heading-text">Welcome to Login</span>
         </div>
 
+        <!-- Login form -->
         <form th:action="@{/login}" method="post">
+            <!-- User ID -->
             <div class="form-group">
-                <label>Email</label>
-                <input type="text" name="username" required/>
+                <label for="username">User ID</label>
+                <input id="username"
+                       type="text"
+                       name="username"
+                       class="input-field"
+                       placeholder="Enter User ID"
+                       autocomplete="off"
+                       required/>
+                <div class="field-hint">
+                    <span class="field-hint-icon">ⓘ</span>
+                    <span>ID will be Alpha Numeric</span>
+                </div>
             </div>
+
+            <!-- Password -->
             <div class="form-group">
-                <label>Password</label>
-                <input type="password" name="password" required/>
+                <label for="password">Password</label>
+                <div class="password-wrapper">
+                    <input id="password"
+                           type="password"
+                           name="password"
+                           class="input-field"
+                           placeholder="Enter Password"
+                           autocomplete="new-password"
+                           required/>
+                    <button type="button"
+                            class="toggle-password"
+                            id="togglePassword"
+                            aria-label="Show/Hide password">
+                        👁️
+                    </button>
+                </div>
             </div>
-            <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px;">
-                <button type="submit" class="btn-primary">Login</button>
+
+            <!-- Footer: Login + Register -->
+            <div class="form-footer">
+                <button type="submit" class="btn-login">Login</button>
                 <a th:href="@{/register}" class="btn-link">New here? Register</a>
             </div>
         </form>
 
-        <div style="margin-top:16px;">
-            <p th:if="${registrationSuccess}" class="alert alert-success">
-                Registration successful. Please log in.
-            </p>
+        <!-- Registration success message -->
+        <p th:if="${registrationSuccess}" class="alert alert-success">
+            Registration successful. Please log in.
+        </p>
+
+        <!-- Bottom note -->
+        <div class="login-note">
+            ICICI Bank Idea Management – Secure Access
         </div>
     </div>
 </div>
+
+<!-- Simple show/hide password script -->
+<script>
+    const pwdInput = document.getElementById('password');
+    const toggleBtn = document.getElementById('togglePassword');
+
+    if (pwdInput && toggleBtn) {
+        toggleBtn.addEventListener('click', () => {
+            const isPassword = pwdInput.type === 'password';
+            pwdInput.type = isPassword ? 'text' : 'password';
+        });
+    }
+</script>
+
 </body>
 </html>

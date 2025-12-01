@@ -1,77 +1,27 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{fragments/layout :: layout(~{::title}, ~{::content})}">
 <head>
-    <meta charset="UTF-8"/>
     <title>Innovation Dashboard - ICICI Bank</title>
-    <link rel="stylesheet" th:href="@{/css/styles.css}"/>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
 <body>
-<div class="layout">
-    <aside class="sidebar">
-        <div class="sidebar-logo">
-            <img th:src="@{/images/icici-logo.png}" alt="ICICI Bank" class="sidebar-logo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"/>
-            <div class="sidebar-logo-fallback" style="display:none;">
-                <div class="sidebar-logo-icon">IB</div>
-                <div class="sidebar-logo-text">ICICI Bank</div>
-            </div>
-        </div>
 
-        <div>
-            <div class="sidebar-section-title">Main Dashboard</div>
-            <ul class="sidebar-nav">
-                <li><a href="/ideas/my" class="sidebar-link"><span class="icon">💡</span>My Ideas</a></li>
-                <li th:if="${userRoleDisplay != 'INNOVATION'}" ><a href="/manager/ideas" class="sidebar-link"><span class="icon">📝</span>Manager Queue</a></li>
-                <li><a href="/innovation/dashboard" class="sidebar-link active"><span class="icon">📊</span>Innovation Dashboard</a></li>
-                <li><a href="/notifications" class="sidebar-link"><span class="icon">🔔</span>Notifications</a></li>
-            </ul>
-        </div>
-
-        <div style="margin-top:auto;">
-            <div class="sidebar-section-title">Session</div>
-            <ul class="sidebar-nav">
-                <li>
-                    <form method="post" action="/logout" style="margin:0;">
-                        <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"/>
-                        <button type="submit" class="sidebar-link" style="background:none;border:none;width:100%;text-align:left;padding:8px 12px;color:inherit;cursor:pointer;">
-                            <span class="icon">🚪</span>Logout
-                        </button>
-                    </form>
-                </li>
-            </ul>
-        </div>
-    </aside>
-    <main class="main">
-        <header class="corporate-header">
-            <div class="header-left">
-                <img th:src="@{/images/icici-logo.png}" alt="ICICI Bank" class="header-logo" onerror="this.style.display='none';"/>
-                <div class="header-breadcrumb">Innovation Dashboard / Analytics</div>
-            </div>
-            <div class="header-right">
-                <div class="user-profile">
-                    <span th:text="'Welcome, ' + ${userName}">Welcome</span>
-                    <div class="avatar-circle" th:text="${userInitials}">U</div>
-                </div>
-            </div>
-        </header>
-
-
-        <section class="main-content">
-            <div class="grid grid-3" style="margin-bottom:20px;">
-                <div class="card">
+<div th:fragment="content">
+            <div class="dashboard-row">
+                <div class="dashboard-card kpi-card">
                     <div class="card-title">Total Ideas</div>
-                    <div class="stat-value" th:text="${total}">0</div>
-                    <div class="stat-label">Ideas in system</div>
+                    <div class="kpi-value" th:text="${total}">0</div>
+                    <div class="kpi-label">Ideas in system</div>
                 </div>
-                <div class="card">
+                <div class="dashboard-card kpi-card">
                     <div class="card-title">Approved Ideas</div>
-                    <div class="stat-value" th:text="${approved}">0</div>
-                    <div class="stat-label">Ready for review</div>
+                    <div class="kpi-value" th:text="${approved}">0</div>
+                    <div class="kpi-label">Ready for review</div>
                 </div>
-                <div class="card">
+                <div class="dashboard-card kpi-card">
                     <div class="card-title">Implemented</div>
-                    <div class="stat-value" th:text="${implemented}">0</div>
-                    <div class="stat-label">Successfully completed</div>
+                    <div class="kpi-value" th:text="${implemented}">0</div>
+                    <div class="kpi-label">Successfully completed</div>
                 </div>
             </div>
 
@@ -108,8 +58,7 @@
 
 
 
-        </section>
-    </main>
 </div>
+
 </body>
 </html>

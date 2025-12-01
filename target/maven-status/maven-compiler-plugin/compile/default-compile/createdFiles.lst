@@ -18,6 +18,7 @@ com\example\ideaapp\model\IdeaStatusHistory.class
 com\example\ideaapp\repository\IdeaStatusHistoryRepository.class
 com\example\ideaapp\controller\HomeController.class
 com\example\ideaapp\BankingIdeaManagementApplication.class
+com\example\ideaapp\controller\BaseController.class
 com\example\ideaapp\model\DiscussionMessage.class
 com\example\ideaapp\controller\NotificationController.class
 com\example\ideaapp\service\NotificationService.class

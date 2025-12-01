@@ -1,57 +1,15 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{fragments/layout :: layout(~{::title}, ~{::content})}">
 <head>
-    <meta charset="UTF-8"/>
     <title th:text="${pageTitle}">Idea Management</title>
-    <link rel="stylesheet" th:href="@{/css/styles.css}"/>
-    <script defer th:src="@{/js/app.js}"></script>
 </head>
 <body>
-<div class="layout">
-    <aside class="sidebar">
-        <div class="sidebar-logo">
-            <div class="sidebar-logo-icon">BI</div>
-            <div class="sidebar-logo-text">Banking Ideas</div>
-        </div>
 
-        <div>
-            <div class="sidebar-section-title">Main</div>
-            <ul class="sidebar-nav">
-                <li><a href="/ideas/my" class="sidebar-link"><span class="icon">💡</span>My Ideas</a></li>
-                <li><a href="/manager/ideas" class="sidebar-link"><span class="icon">📝</span>Manager Queue</a></li>
-                <li><a href="/innovation/dashboard" class="sidebar-link"><span class="icon">📊</span>Innovation Dashboard</a></li>
-                <li><a href="/notifications" class="sidebar-link"><span class="icon">🔔</span>Notifications</a></li>
-            </ul>
-        </div>
+<div th:fragment="content">
 
-        <div style="margin-top:auto;">
-            <div class="sidebar-section-title">Session</div>
-            <ul class="sidebar-nav">
-                <li>
-                    <form method="post" action="/logout" style="margin:0;">
-                        <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"/>
-                        <button type="submit" class="sidebar-link" style="background:none;border:none;width:100%;text-align:left;padding:8px 12px;color:inherit;cursor:pointer;">
-                            <span class="icon">🚪</span>Logout
-                        </button>
-                    </form>
-                </li>
-            </ul>
-        </div>
-    </aside>
-    <main class="main">
-        <header class="main-header">
-            <div class="main-header-left">
-                <div class="main-title" th:text="${headerTitle}">Dashboard</div>
-                <div class="main-subtitle" th:text="${headerSubtitle}">Banking Idea Management</div>
+            <div th:if="${error}" class="alert alert-error" style="background-color: #fee; border: 1px solid #fcc; padding: 10px; margin-bottom: 15px; border-radius: 4px; color: #c33;">
+                <strong>Error:</strong> <span th:text="${error}"></span>
             </div>
-            <div class="main-header-right">
-                <div class="pill" th:text="${userRoleDisplay}">Role</div>
-                <div class="main-subtitle" th:text="'Welcome, ' + ${userName}">Welcome</div>
-                <div class="avatar-circle" th:text="${userInitials}">U</div>
-            </div>
-        </header>
-        <section class="main-content">
-
             <div class="card">
                 <div class="card-header">
                     <div>
@@ -76,7 +34,7 @@
                             <input type="hidden" name="comment" id="approveComment"/>
                             <button type="submit" onclick="document.getElementById('approveComment').value = document.getElementById('managerComment').value" class="btn-primary" style="background-color:#16a34a;border-color:#16a34a;">Approve</button>
                         </form>
-                        <form th:action="@{'/manager/ideas/' + ${idea.id} + '/reject'}" method="post" style="display:inline;">
+                        <form th:action="@{'/manager/ideas/' + ${idea.id} + '/reject'}" method="post" style="display:inline;" onsubmit="return validateRejectComment();">
                             <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"/>
                             <input type="hidden" name="comment" id="rejectComment"/>
                             <button type="submit" onclick="document.getElementById('rejectComment').value = document.getElementById('managerComment').value" class="btn-danger">Reject</button>
@@ -118,8 +76,18 @@
                 <button type="button" class="btn-link" onclick="history.back()" style="margin-top:12px;">Back to Queue</button>
             </div>
 
-        </section>
-    </main>
+<script>
+function validateRejectComment() {
+    const comment = document.getElementById('managerComment').value.trim();
+    if (comment === '') {
+        alert('Comment is mandatory when rejecting an idea.');
+        return false;
+    }
+    return true;
+}
+</script>
+
 </div>
+
 </body>
 </html>

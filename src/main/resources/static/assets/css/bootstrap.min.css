@@ -1,0 +1,18 @@
+/* Bootstrap 5.3.0 - Minimal version for ICICI theme */
+/* This is a placeholder - you should download the actual Bootstrap CSS */
+/* Download from: https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css */
+
+/* For now, including essential Bootstrap classes used in the theme */
+.d-none { display: none !important; }
+.d-sm-inline { display: inline !important; }
+.d-md-inline { display: inline !important; }
+
+@media (max-width: 575.98px) {
+    .d-sm-inline { display: none !important; }
+}
+
+@media (max-width: 767.98px) {
+    .d-md-inline { display: none !important; }
+}
+
+/* Add more Bootstrap classes as needed */

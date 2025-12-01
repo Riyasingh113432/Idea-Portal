@@ -32,6 +32,7 @@ public class DataInitializer {
                     categoryService.save(new Category("Operational Efficiency", "Process improvements and cost optimization"));
                     categoryService.save(new Category("Customer Experience", "Customer service and experience enhancement"));
                     categoryService.save(new Category("Process Automation", "Automation and digitization of processes"));
+                    categoryService.save(new Category("Others", "Other innovative ideas not covered in specific categories"));
                     System.out.println("Banking categories initialized");
                 }
                 
@@ -39,7 +40,7 @@ public class DataInitializer {
                 if (!userService.findByEmail("admin@icicibank.com").isPresent()) {
                     User admin = new User("System Admin", "admin@icicibank.com",
                             passwordEncoder.encode("admin123"), Role.INNOVATION);
-                    admin.setDepartment("IT");
+                    admin.setDepartment("Innovation Team");
                     userService.save(admin);
                     System.out.println("Initial admin user created: admin@icicibank.com / admin123");
                 }

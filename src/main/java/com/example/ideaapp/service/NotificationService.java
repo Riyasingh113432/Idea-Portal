@@ -24,4 +24,11 @@ public class NotificationService {
     public List<Notification> getNotificationsFor(User user) {
         return notificationRepository.findByUserOrderByCreatedAtDesc(user);
     }
+
+    public boolean hasUnreadNotifications(User user) {
+        // For now, we'll consider any notifications as "unread"
+        // You can extend this by adding a 'read' field to Notification model
+        List<Notification> notifications = getNotificationsFor(user);
+        return !notifications.isEmpty();
+    }
 }

@@ -1,0 +1,847 @@
+/* ICICI Bank Theme - Custom Styles */
+:root {
+    --icici-orange: #FF6600;
+    --icici-orange-dark: #CC5200;
+    --icici-orange-light: #FFE5CC;
+    --icici-blue: #003366;
+    --icici-gray: #f8f9fa;
+    --primary-color: #FF6600;
+    --primary-dark: #CC5200;
+    --primary-light: #FFE5CC;
+}
+
+/* Apply Mulish font globally */
+body {
+    font-family: 'Mulish', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+}
+
+/* ICICI Top Navbar */
+.navbar-custom {
+    background: linear-gradient( rgb(239, 127, 26), rgb(190, 42, 42));
+    color: #fff;
+    padding: 10px 20px;
+    box-shadow: 0 4px 12px rgba(220, 53, 69, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    border-bottom: 1px solid rgba(220, 53, 69, 0.4);
+}
+
+.brand-text {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: white;
+    font-family: 'Mulish', sans-serif;
+}
+
+.brand-text-bold {
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+}
+
+.brand-text-bold img {
+    max-height: 40px;
+    width: auto;
+    object-fit: contain;
+}
+
+.brand-text-regular {
+    font-weight: 400;
+    font-size: 18px;
+    color: white;
+}
+
+.navbar-icons {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    color: white;
+    font-size: 14px;
+}
+
+.navbar-icons i {
+    font-size: 16px;
+    cursor: pointer;
+}
+
+/* Existing layout compatibility */
+.layout {
+    margin-top: 0;
+}
+
+/* Remove sidebar logo section since it's now in header */
+.sidebar-logo {
+    display: none;
+}
+
+/* Override existing button styles with ICICI colors */
+.btn-primary {
+    background-color: var(--icici-orange) !important;
+    border-color: var(--icici-orange) !important;
+}
+
+.btn-primary:hover {
+    background-color: var(--icici-orange-dark) !important;
+    border-color: var(--icici-orange-dark) !important;
+}
+
+/* Update existing main-header with ICICI styling */
+.main-header {
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    border-bottom: 2px solid var(--icici-orange);
+    padding: 1rem 1.5rem;
+}
+
+.main-title {
+    color: var(--icici-blue);
+    font-weight: 600;
+}
+
+/* Sidebar ICICI styling */
+.sidebar {
+    border-right: 2px solid var(--icici-orange-light);
+    background-color: #fafafa;
+}
+
+.sidebar-link {
+    color: var(--icici-blue);
+    transition: all 0.3s ease;
+}
+
+.sidebar-link:hover {
+    background-color: var(--icici-orange-light);
+    color: var(--icici-orange-dark);
+}
+
+/* Card styling with ICICI theme */
+.card {
+    border: 1px solid var(--icici-orange-light);
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(255, 102, 0, 0.1);
+}
+
+.card-header {
+    background: linear-gradient(135deg, var(--icici-orange-light) 0%, #fff 100%);
+    border-bottom: 1px solid var(--icici-orange);
+}
+
+.card-title {
+    color: var(--icici-blue);
+    font-weight: 600;
+}
+
+
+
+/* Table styling */
+.table-wrapper table {
+    border: 1px solid var(--icici-orange-light);
+}
+
+.table-wrapper th {
+    background-color: var(--icici-orange-light);
+    color: var(--icici-blue);
+    font-weight: 600;
+}
+
+/* Form styling */
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: var(--icici-orange);
+    box-shadow: 0 0 0 2px var(--icici-orange-light);
+}
+
+/* Compact dashboard cards */
+.dashboard-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem !important;
+    margin-bottom: 1rem;
+}
+
+.dashboard-card {
+    padding: 12px !important;
+    margin: 0 !important;
+    min-height: auto !important;
+    height: auto !important;
+    border-radius: 10px;
+    border: 1px solid var(--icici-orange-light);
+    background: white;
+    box-shadow: 0 2px 4px rgba(255, 102, 0, 0.08);
+    transition: all 0.2s ease;
+}
+
+.dashboard-card:hover {
+    box-shadow: 0 4px 12px rgba(255, 102, 0, 0.15);
+    transform: translateY(-1px);
+}
+
+.dashboard-card .card-header {
+    padding: 0 !important;
+    background: none !important;
+    border: none !important;
+    margin-bottom: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+}
+
+.dashboard-card .card-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--icici-blue);
+    margin-bottom: 4px;
+}
+
+.dashboard-card .card-subtitle {
+    font-size: 11px;
+    color: #666;
+    margin-bottom: 0;
+}
+
+.dashboard-card .stat-label {
+    font-size: 12px;
+    color: #666;
+    margin: 8px 0 0 0;
+    line-height: 1.3;
+}
+
+.dashboard-card ul {
+    padding-left: 14px;
+    margin: 8px 0 0 0;
+    font-size: 11px;
+    color: #666;
+}
+
+.dashboard-card ul li {
+    margin-bottom: 3px;
+    line-height: 1.3;
+}
+
+.dashboard-card .shortcuts-container {
+    margin-top: 8px;
+}
+
+.dashboard-card .shortcuts-container a {
+    font-size: 11px;
+    padding: 4px 8px;
+    margin-right: 6px;
+    margin-bottom: 4px;
+    display: inline-block;
+}
+
+/* Compact table card */
+.table-card {
+    padding: 0 !important;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.table-card .card-header {
+    padding: 12px 16px !important;
+    background: linear-gradient(135deg, var(--icici-orange-light) 0%, #fff 100%) !important;
+    border-bottom: 1px solid var(--icici-orange) !important;
+    margin-bottom: 0 !important;
+}
+
+.table-card .card-title {
+    font-size: 16px;
+    margin-bottom: 2px;
+}
+
+.table-card .card-subtitle {
+    font-size: 12px;
+    margin-bottom: 0;
+}
+
+.table-card .table-wrapper {
+    margin: 0;
+    border-radius: 0;
+}
+
+/* Legacy grid-3 support for other pages */
+.grid-3:not(.dashboard-row) {
+    display: grid;
+    grid-template-columns: repeat(3, 280px);
+    gap: 1.5rem;
+    justify-content: start;
+}
+
+.grid-3:not(.dashboard-row) .card {
+    width: 280px;
+    height: 280px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 1.5rem;
+}
+
+/* Enhanced Profile dropdown styling */
+.profile-dropdown {
+    position: relative;
+    display: inline-block;
+}
+
+.profile-dropdown-content {
+    display: none;
+    position: absolute;
+    right: 0;
+    top: 100%;
+    background-color: white;
+    min-width: 300px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+    border-radius: 12px;
+    border: 1px solid var(--icici-orange-light);
+    z-index: 1001;
+    padding: 0;
+    overflow: hidden;
+}
+
+.profile-dropdown.show .profile-dropdown-content {
+    display: block;
+}
+
+.profile-dropdown-header {
+    background: linear-gradient(135deg, var(--icici-orange-light) 0%, #fff 100%);
+    padding: 1rem;
+    border-bottom: 1px solid var(--icici-orange);
+    text-align: center;
+}
+
+.profile-dropdown-header .profile-avatar {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background-color: var(--icici-orange);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    font-weight: bold;
+    margin: 0 auto 0.5rem;
+}
+
+.profile-dropdown-header .profile-name {
+    font-weight: 600;
+    color: var(--icici-blue);
+    font-size: 1.1rem;
+    margin-bottom: 0.25rem;
+}
+
+.profile-dropdown-header .profile-role {
+    color: #666;
+    font-size: 0.9rem;
+}
+
+.profile-dropdown-body {
+    padding: 1rem;
+}
+
+.profile-dropdown-content .profile-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.profile-dropdown-content .profile-item:last-child {
+    border-bottom: none;
+}
+
+.profile-dropdown-content .profile-label {
+    font-weight: 600;
+    color: var(--icici-blue);
+    font-size: 0.9rem;
+    min-width: 80px;
+}
+
+.profile-dropdown-content .profile-value {
+    color: #666;
+    font-size: 0.9rem;
+    text-align: right;
+    flex: 1;
+}
+
+.profile-dropdown-footer {
+    padding: 0.75rem 1rem;
+    border-top: 1px solid #f0f0f0;
+    background-color: #f8f9fa;
+}
+
+.profile-dropdown-footer .btn-logout {
+    width: 100%;
+    background-color: #dc3545;
+    color: white;
+    border: none;
+    padding: 0.5rem;
+    border-radius: 4px;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.profile-dropdown-footer .btn-logout:hover {
+    background-color: #c82333;
+}
+
+/* Hide main-header-right user info */
+.main-header-right {
+    display: none;
+}
+
+/* Bell notification badge */
+.notification-badge {
+    position: absolute;
+    top: -5px;
+    right: -8px;
+    width: 8px;
+    height: 8px;
+    background-color: #dc3545;
+    border-radius: 50%;
+}
+
+/* Responsive utilities for navbar */
+.d-none { display: none !important; }
+.d-sm-inline { display: inline !important; }
+.d-md-inline { display: inline !important; }
+
+@media (max-width: 575.98px) {
+    .d-sm-inline { display: none !important; }
+}
+
+@media (max-width: 767.98px) {
+    .d-md-inline { display: none !important; }
+}
+
+/* KPI Cards and Stats styling */
+.kpi-card {
+    background: white;
+    border: 1px solid var(--icici-orange-light);
+    border-radius: 8px;
+    padding: 1.5rem;
+    box-shadow: 0 2px 8px rgba(255, 102, 0, 0.1);
+    text-align: center;
+}
+
+.kpi-value {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--icici-orange);
+    margin-bottom: 0.5rem;
+}
+
+.kpi-label {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    font-weight: 500;
+}
+
+/* Compact grid layouts for different page types */
+.grid-4 {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.grid-4 .card {
+    padding: 12px !important;
+}
+
+/* Notification list styling */
+.notification-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.notification-list li {
+    padding: 12px 16px;
+    border-bottom: 1px solid #f0f0f0;
+    font-size: 13px;
+    line-height: 1.4;
+}
+
+.notification-list li:last-child {
+    border-bottom: none;
+}
+
+.notification-list li:hover {
+    background-color: #f8f9fa;
+}
+
+/* Main content area styling */
+.main-content {
+    padding: 1.5rem;
+    background-color: #fafafa;
+    min-height: calc(100vh - 120px);
+}
+
+/* Alert styling */
+.alert {
+    padding: 1rem;
+    border-radius: 8px;
+    margin-bottom: 1rem;
+    border: 1px solid transparent;
+}
+
+.alert-success {
+    background-color: #d4edda;
+    border-color: #c3e6cb;
+    color: #155724;
+}
+
+.alert-info {
+    background-color: var(--icici-orange-light);
+    border-color: var(--icici-orange);
+    color: var(--icici-blue);
+}
+
+/* Professional button styling */
+.btn-secondary {
+    background-color: #f8f9fa;
+    border: 1px solid #dee2e6;
+    color: #495057;
+    padding: 0.5rem 1rem;
+    border-radius: 4px;
+    text-decoration: none;
+    display: inline-block;
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: all 0.2s ease;
+}
+
+.btn-secondary:hover {
+    background-color: #e9ecef;
+    border-color: #adb5bd;
+    color: #495057;
+    text-decoration: none;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+/* Primary button styling for New Idea and Review buttons */
+.btn-new-idea,
+.btn-primary {
+    background-color: var(--icici-orange) !important;
+    border-color: var(--icici-orange) !important;
+    color: white !important;
+    padding: 0.5rem 1rem;
+    border-radius: 4px;
+    text-decoration: none;
+    display: inline-block;
+    font-size: 0.9rem;
+    font-weight: 500;
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btn-new-idea:hover,
+.btn-primary:hover {
+    background-color: var(--icici-orange-dark) !important;
+    border-color: var(--icici-orange-dark) !important;
+    color: white !important;
+    text-decoration: none;
+}
+
+/* Approve button styling - green background */
+.btn-primary[onclick*="approveComment"] {
+    background-color: #16a34a !important;
+    border-color: #16a34a !important;
+}
+
+.btn-primary[onclick*="approveComment"]:hover {
+    background-color: #15803d !important;
+    border-color: #15803d !important;
+}
+
+/* Status badge styling for better readability */
+.badge-success {
+    background-color: #e8f5e9 !important;
+    color: #1b5e20 !important;
+    padding: 6px 12px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    border-radius: 8px;
+    display: inline-block;
+    text-transform: none;
+}
+
+.badge-info {
+    background-color: #e3f2fd !important;
+    color: #0d47a1 !important;
+    padding: 6px 12px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    border-radius: 8px;
+    display: inline-block;
+    text-transform: none;
+}
+
+.badge-danger {
+    background-color: #ffebee !important;
+    color: #b71c1c !important;
+    padding: 6px 12px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    border-radius: 8px;
+    display: inline-block;
+    text-transform: none;
+}
+
+.badge-warning {
+    background-color: #fff3e0 !important;
+    color: #e65100 !important;
+    padding: 6px 12px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    border-radius: 8px;
+    display: inline-block;
+    text-transform: none;
+}
+
+.badge-neutral {
+    background-color: #f5f5f5 !important;
+    color: #424242 !important;
+    padding: 6px 12px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    border-radius: 8px;
+    display: inline-block;
+    text-transform: none;
+}
+
+.btn-link {
+    color: var(--icici-orange);
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.btn-link:hover {
+    color: var(--icici-orange-dark);
+    text-decoration: underline;
+}
+
+/* Pill/Badge styling */
+.pill {
+    background-color: var(--icici-orange-light);
+    color: var(--icici-blue);
+    padding: 0.25rem 0.75rem;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+/* Sidebar enhancements */
+.sidebar-section-title {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--icici-blue);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin: 1rem 0 0.5rem 0;
+    padding: 0 1rem;
+}
+
+.sidebar-nav {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.sidebar-nav li {
+    margin: 0;
+}
+
+.sidebar-nav .sidebar-link {
+    display: block;
+    padding: 0.75rem 1rem;
+    color: var(--icici-blue);
+    text-decoration: none;
+    border-radius: 4px;
+    margin: 0.25rem 0.5rem;
+    transition: all 0.3s ease;
+}
+
+.sidebar-nav .sidebar-link:hover,
+.sidebar-nav .sidebar-link.active {
+    background-color: var(--icici-orange-light);
+    color: var(--icici-orange-dark);
+}
+
+.sidebar-nav .sidebar-link .icon {
+    margin-right: 0.5rem;
+}
+
+/* Universal compact card styling for all pages */
+.card {
+    padding: 0 !important;
+    margin-bottom: 1rem;
+    border-radius: 10px;
+    border: 1px solid var(--icici-orange-light);
+    background: white;
+    box-shadow: 0 2px 4px rgba(255, 102, 0, 0.08);
+    transition: all 0.2s ease;
+    overflow: hidden;
+}
+
+.card:hover {
+    box-shadow: 0 4px 12px rgba(255, 102, 0, 0.15);
+    transform: translateY(-1px);
+}
+
+.card .card-header {
+    padding: 12px 16px !important;
+    background: linear-gradient(135deg, var(--icici-orange-light) 0%, #fff 100%) !important;
+    border-bottom: 1px solid var(--icici-orange) !important;
+    margin-bottom: 0 !important;
+}
+
+.card .card-title {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--icici-blue);
+    margin-bottom: 2px;
+}
+
+.card .card-subtitle {
+    font-size: 12px;
+    color: #666;
+    margin-bottom: 0;
+}
+
+/* Compact grid layouts for all pages */
+.grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.grid-2 .card {
+    padding: 12px !important;
+}
+
+/* Table enhancements */
+.table-wrapper {
+    background: white;
+    border-radius: 0;
+    overflow: hidden;
+    box-shadow: none;
+    margin: 0;
+}
+
+.table-wrapper table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 0;
+}
+
+.table-wrapper td {
+    padding: 0.75rem;
+    border-bottom: 1px solid #eee;
+    vertical-align: middle;
+}
+
+.table-wrapper tr:hover {
+    background-color: #f8f9fa;
+}
+
+/* Card body styling */
+.card-body {
+    padding: 12px 16px;
+}
+
+/* Alert compact styling */
+.alert {
+    padding: 12px 16px;
+    border-radius: 8px;
+    margin-bottom: 1rem;
+    border: 1px solid transparent;
+    font-size: 13px;
+}
+
+.card-subtitle {
+    color: #6c757d;
+    font-size: 0.9rem;
+    margin-bottom: 1rem;
+}
+
+/* Responsive adjustments for compact dashboard */
+@media (max-width: 1024px) {
+    .dashboard-row {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0.75rem !important;
+    }
+    
+    .grid-3:not(.dashboard-row) {
+        grid-template-columns: repeat(2, 260px);
+        gap: 1rem;
+    }
+    
+    .grid-3:not(.dashboard-row) .card {
+        width: 260px;
+        height: 260px;
+    }
+    
+    .grid-4 {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .dashboard-row {
+        grid-template-columns: 1fr;
+        gap: 0.75rem !important;
+    }
+    
+    .dashboard-card {
+        padding: 10px !important;
+    }
+    
+    .grid-3:not(.dashboard-row) {
+        grid-template-columns: repeat(2, 220px);
+        gap: 1rem;
+    }
+    
+    .grid-3:not(.dashboard-row) .card {
+        width: 220px;
+        height: 220px;
+    }
+    
+    .grid-2,
+    .grid-4 {
+        grid-template-columns: 1fr;
+    }
+    
+    .main-content {
+        padding: 1rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .dashboard-card .card-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    
+    .dashboard-card .btn-new-idea {
+        margin-top: 8px;
+        font-size: 11px;
+        padding: 6px 10px;
+    }
+    
+    .grid-3:not(.dashboard-row) {
+        grid-template-columns: 1fr;
+        justify-content: center;
+    }
+    
+    .grid-3:not(.dashboard-row) .card {
+        width: 280px;
+        height: 200px;
+    }
+}

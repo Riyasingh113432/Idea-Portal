@@ -17,7 +17,7 @@ import java.util.List;
 
 @Controller
 @RequestMapping("/innovation")
-public class InnovationController {
+public class InnovationController extends BaseController {
 
     @Autowired
     private IdeaService ideaService;
@@ -28,17 +28,6 @@ public class InnovationController {
     @GetMapping("/dashboard")
     public String dashboard(Authentication auth, Model model) {
         User user = userService.findByEmail(auth.getName()).orElse(null);
-        if (user != null) {
-            model.addAttribute("userName", user.getName());
-            String initials = user.getName() != null && !user.getName().isEmpty()
-                    ? user.getName().substring(0, 1).toUpperCase() : "U";
-            model.addAttribute("userInitials", initials);
-            model.addAttribute("userRoleDisplay", user.getRole().name());
-        } else {
-            model.addAttribute("userName", "User");
-            model.addAttribute("userInitials", "U");
-            model.addAttribute("userRoleDisplay", "N/A");
-        }
         
         // Page metadata
         model.addAttribute("pageTitle", "Innovation Dashboard - ICICI Bank");

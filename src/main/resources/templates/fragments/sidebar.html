@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<aside th:fragment="sidebar" class="sidebar">
+    <div>
+        <div class="sidebar-section-title">Main</div>
+        <ul class="sidebar-nav">
+            <li><a href="/ideas/my" class="sidebar-link"><span class="icon">💡</span>My Ideas</a></li>
+            <li th:if="${userRoleDisplay != 'INNOVATION'}">
+                <a href="/manager/ideas" class="sidebar-link"><span class="icon">📝</span>Manager Queue</a>
+            </li>
+            <li><a href="/innovation/dashboard" class="sidebar-link"><span class="icon">📊</span>Innovation Dashboard</a></li>
+            <li><a href="/notifications" class="sidebar-link"><span class="icon">🔔</span>Notifications</a></li>
+        </ul>
+    </div>
+
+
+</aside>
+
+</html>

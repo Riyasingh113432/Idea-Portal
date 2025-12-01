@@ -32,20 +32,32 @@ public class DiscussionController {
 
     @GetMapping("/idea/{id}")
     public String viewDiscussion(@PathVariable("id") Long id, Authentication auth, Model model) {
-        User user = userService.findByEmail(auth.getName()).orElse(null);
-        if (user != null) {
-            model.addAttribute("userName", user.getName());
-            String initials = user.getName() != null && !user.getName().isEmpty()
-                    ? user.getName().substring(0, 1).toUpperCase() : "U";
+        User currentUser = userService.findByEmail(auth.getName()).orElse(null);
+        Idea idea = ideaService.findById(id).orElse(null);
+        
+        if (currentUser != null && idea != null) {
+            boolean isSubmitter = idea.getSubmitter().getId().equals(currentUser.getId());
+            boolean isInnovationTeam = "INNOVATION".equals(currentUser.getRole().name());
+            boolean isApprovingManager = idea.getManager() != null && 
+                                         idea.getManager().getId().equals(currentUser.getId());
+            
+            if (!(isSubmitter || isInnovationTeam || isApprovingManager)) {
+                return "error/403";
+            }
+            
+            model.addAttribute("userName", currentUser.getName());
+            String initials = currentUser.getName() != null && !currentUser.getName().isEmpty()
+                    ? currentUser.getName().substring(0, 1).toUpperCase() : "U";
             model.addAttribute("userInitials", initials);
-            model.addAttribute("userRoleDisplay", user.getRole().name());
+            model.addAttribute("userRoleDisplay", currentUser.getRole().name());
+            model.addAttribute("canSendMessage", isSubmitter || isInnovationTeam);
         } else {
             model.addAttribute("userName", "User");
             model.addAttribute("userInitials", "U");
             model.addAttribute("userRoleDisplay", "N/A");
+            model.addAttribute("canSendMessage", false);
         }
         
-        Idea idea = ideaService.findById(id).orElse(null);
         List<DiscussionMessage> messages = discussionService.getMessagesForIdea(idea);
         model.addAttribute("idea", idea);
         model.addAttribute("messages", messages);
@@ -61,9 +73,18 @@ public class DiscussionController {
                              Authentication auth) throws IOException {
         Idea idea = ideaService.findById(id).orElse(null);
         User author = userService.findByEmail(auth.getName()).orElse(null);
-        discussionService.addMessage(idea, author, content, meetingNotes, meetingTimeValue);
-        if (files != null && !files.isEmpty()) {
-            ideaService.handleAttachments(idea, files);
+        
+        // Only allow submitter and innovation team to send messages
+        if (author != null && idea != null) {
+            boolean isSubmitter = idea.getSubmitter().getId().equals(author.getId());
+            boolean isInnovationTeam = "INNOVATION".equals(author.getRole().name());
+            
+            if (isSubmitter || isInnovationTeam) {
+                discussionService.addMessage(idea, author, content, meetingNotes, meetingTimeValue);
+                if (files != null && !files.isEmpty()) {
+                    ideaService.handleAttachments(idea, files);
+                }
+            }
         }
         return "redirect:/discussion/idea/" + id;
     }
